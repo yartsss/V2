@@ -2,6 +2,7 @@
 local Scripts = {
     { Name = "BRM5", Detail = "Blackhawk Rescue Mission 5", Url = "https://api.jnkie.com/api/v1/luascripts/public/fcb1fc1ef425ec94534aaec0b6e8c7e7f1c1a4c8dc1d1fbd009472668cdf545d/download" },
     { Name = "Universal", Detail = "Works in almost any game", Url = "https://api.jnkie.com/api/v1/luascripts/public/ad14460ff37629606efa22632e79a797b77d2e1b4e7d1b68833abbb11e7305d1/download" },
+    { Name = "Prison Life", Detail = "Prison Life", Url = "https://api.jnkie.com/api/v1/luascripts/public/713ddda59a6f565399175955ccb4fd304a2fdd2943e09747c87607a56bcdbe9b/download" },
 }
 
 local CoreGui = game:GetService("CoreGui")
@@ -46,7 +47,7 @@ local outer = Instance.new("Frame")
 outer.Name = "Window"
 outer.AnchorPoint = Vector2.new(0.5, 0.5)
 outer.Position = UDim2.fromScale(0.5, 0.5)
-outer.Size = UDim2.fromOffset(400, 282)
+outer.Size = UDim2.fromOffset(450, 282)
 outer.BackgroundColor3 = Background
 outer.BorderSizePixel = 0
 outer.Active = true
@@ -122,11 +123,31 @@ sectionTitle.BackgroundTransparency = 1
 sectionTitle.Position = UDim2.fromOffset(20, 77)
 sectionTitle.Size = UDim2.new(1, -40, 0, 16)
 sectionTitle.Font = Enum.Font.GothamMedium
-sectionTitle.Text = "SCRIPTS"
+sectionTitle.Text = ""
 sectionTitle.TextSize = 10
 sectionTitle.TextColor3 = Muted
 sectionTitle.TextXAlignment = Enum.TextXAlignment.Left
 sectionTitle.Parent = inner
+
+local divider = Instance.new("Frame")
+divider.Name = "Divider"
+divider.Position = UDim2.new(0.5, 0, 0, 80)
+divider.Size = UDim2.new(0, 1, 1, -130)
+divider.BackgroundColor3 = Outline
+divider.BackgroundTransparency = 0.3
+divider.BorderSizePixel = 0
+divider.Parent = inner
+
+local rightTitle = Instance.new("TextLabel")
+rightTitle.BackgroundTransparency = 1
+rightTitle.Position = UDim2.new(0.5, 20, 0, 77)
+rightTitle.Size = UDim2.new(0.5, -40, 0, 16)
+rightTitle.Font = Enum.Font.GothamMedium
+rightTitle.Text = ""
+rightTitle.TextSize = 10
+rightTitle.TextColor3 = Muted
+rightTitle.TextXAlignment = Enum.TextXAlignment.Left
+rightTitle.Parent = inner
 
 local footerRule = Instance.new("Frame")
 footerRule.Position = UDim2.new(0, 0, 1, -38)
@@ -196,8 +217,9 @@ for index, entry in ipairs(Scripts) do
     button.BackgroundColor3 = Main
     button.BackgroundTransparency = 0.45
     button.BorderSizePixel = 0
-    button.Position = UDim2.fromOffset(16, 100 + (index - 1) * 58)
-    button.Size = UDim2.new(1, -32, 0, 52)
+    local rightSide = index == 3
+    button.Position = UDim2.new(rightSide and 0.5 or 0, 16, 0, 100 + (rightSide and 0 or (index - 1) * 58))
+    button.Size = UDim2.new(0.5, -32, 0, 52)
     button.Text = ""
     button.Parent = inner
     corner(button, 5)
