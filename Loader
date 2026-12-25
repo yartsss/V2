@@ -1,7 +1,9 @@
+-- Lean loader. Each button runs its hosted script.
 local Scripts = {
     { Name = "BRM5", Detail = "Blackhawk Rescue Mission 5", Url = "https://api.jnkie.com/api/v1/luascripts/public/fcb1fc1ef425ec94534aaec0b6e8c7e7f1c1a4c8dc1d1fbd009472668cdf545d/download" },
     { Name = "Universal", Detail = "Works in almost any game", Url = "https://api.jnkie.com/api/v1/luascripts/public/ad14460ff37629606efa22632e79a797b77d2e1b4e7d1b68833abbb11e7305d1/download" },
     { Name = "Prison Life", Detail = "Prison Life", Url = "https://api.jnkie.com/api/v1/luascripts/public/713ddda59a6f565399175955ccb4fd304a2fdd2943e09747c87607a56bcdbe9b/download" },
+    { Name = "Ground War", Detail = "Ground War", Url = "https://api.jnkie.com/api/v1/luascripts/public/fa2afb47fb4bcd79d5f646439806576c0a4f9c4dc12acede7840b9dd222f3bf3/download" },
 }
 
 local CoreGui = game:GetService("CoreGui")
@@ -216,8 +218,9 @@ for index, entry in ipairs(Scripts) do
     button.BackgroundColor3 = Main
     button.BackgroundTransparency = 0.45
     button.BorderSizePixel = 0
-    local rightSide = index == 3
-    button.Position = UDim2.new(rightSide and 0.5 or 0, 16, 0, 100 + (rightSide and 0 or (index - 1) * 58))
+    local rightSide = index > 2
+    local row = rightSide and index - 3 or index - 1
+    button.Position = UDim2.new(rightSide and 0.5 or 0, 16, 0, 100 + row * 58)
     button.Size = UDim2.new(0.5, -32, 0, 52)
     button.Text = ""
     button.Parent = inner
