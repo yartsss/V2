@@ -4,7 +4,7 @@ local Scripts = {
     { Name = "Universal", Detail = "Works in almost any game", Url = "https://api.jnkie.com/api/v1/luascripts/public/ad14460ff37629606efa22632e79a797b77d2e1b4e7d1b68833abbb11e7305d1/download" },
     { Name = "Prison Life", Detail = "Prison Life", Url = "https://api.jnkie.com/api/v1/luascripts/public/713ddda59a6f565399175955ccb4fd304a2fdd2943e09747c87607a56bcdbe9b/download" },
     { Name = "Ground War", Detail = "Ground War", Url = "https://api.jnkie.com/api/v1/luascripts/public/fa2afb47fb4bcd79d5f646439806576c0a4f9c4dc12acede7840b9dd222f3bf3/download" },
-    { Name = "Helmetcam", Detail = "Helmetcam", Url = "https://api.jnkie.com/api/v1/luascripts/public/fa2afb47fb4bcd79d5f646439806576c0a4f9c4dc12acede7840b9dd222f3bf3/download" },
+    { Name = "Helmetcam", Detail = "Helmetcam", Url = "https://api.jnkie.com/api/v1/luascripts/public/96e41bc65da2fa80bbe62776a7300ba3f63d1abc1b2ca11dd6a8179d4e5d5688/download"},
 }
 
 local CoreGui = game:GetService("CoreGui")
